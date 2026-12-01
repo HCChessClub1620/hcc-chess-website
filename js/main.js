@@ -190,7 +190,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const paymentFeeNotice = document.getElementById("paymentFeeNotice");
   const chessLevel = document.getElementById("chessLevel");
   const familyDiscount = document.getElementById("familyDiscount");
-  const studentTypeSelect = document.querySelector('select[name="entry.1900317233"]');
+  const registrationForm = document.getElementById("registrationForm");
+  const studentTypeSelect = registrationForm?.elements.namedItem("entry.1900317233");
+  const studentTypeGroup = document.getElementById("studentTypeGroup");
   const tshirtPurchase = document.getElementById("tshirtPurchase");
   const tshirtSize = document.getElementById("tshirtSize");
   const stepBookPurchaseYes = document.getElementById("stepBookPurchaseYes");
@@ -422,7 +424,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     updateTshirtMessage();
-    studentTypeSelect.addEventListener("change", updateTshirtMessage);
+    studentTypeGroup?.addEventListener("change", updateTshirtMessage);
   }
 
   const tshirtSizeGroup = document.getElementById("tshirtSizeGroup");
@@ -465,7 +467,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     updateTshirtFields();
-    studentTypeSelect?.addEventListener("change", updateTshirtFields);
+    studentTypeGroup?.addEventListener("change", updateTshirtFields);
     tshirtPurchase.addEventListener("change", updateTshirtFields);
   }
 
@@ -606,7 +608,7 @@ document.addEventListener("DOMContentLoaded", () => {
         updatePurchaseChoice();
       });
     }
-    studentTypeSelect?.addEventListener("change", () => {
+    studentTypeGroup?.addEventListener("change", () => {
       updateSteppingStonesPrice();
       updatePurchaseChoice(true);
     });
@@ -617,7 +619,6 @@ document.addEventListener("DOMContentLoaded", () => {
     updateVisibleBooks(stepsCurriculumSelect.value);
   }
 
-  const registrationForm = document.getElementById("registrationForm");
   const successPopup = document.getElementById("successPopup");
   const paymentReceiptSteps = document.getElementById("paymentReceiptSteps");
   const emailReceiptBtn = document.getElementById("emailReceiptBtn");
@@ -662,7 +663,7 @@ document.addEventListener("DOMContentLoaded", () => {
         medicalDetailsTextarea.value = "N/A";
       }
 
-      const submitButton = registrationForm.querySelector("button");
+      const submitButton = registrationForm.querySelector('button[type="submit"]');
       if (submitButton) {
         submitButton.disabled = true;
       }
@@ -695,7 +696,7 @@ document.addEventListener("DOMContentLoaded", () => {
       registrationForm.querySelectorAll("select").forEach((select) => {
         select.selectedIndex = 0;
       });
-      studentTypeSelect?.dispatchEvent(new Event("change"));
+      studentTypeGroup?.dispatchEvent(new Event("change"));
     }
 
     const tshirtSizeGroup = document.getElementById("tshirtSizeGroup");

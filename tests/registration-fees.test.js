@@ -36,6 +36,8 @@ function registration(testDate = [2026, 10, 25, 12]) {
   ].map((id) => [id, new Field()]));
   fields.tshirtSize.querySelector = () => ({ value: "No T Shirt Needed (Opt Out)" });
   const student = new Field();
+  fields.studentTypeGroup = student;
+  fields.registrationForm.elements = { namedItem: () => student };
   const level = new Field();
   const books = [
     ["book-stepping-stones", "Stepping Stones"],
@@ -56,7 +58,6 @@ function registration(testDate = [2026, 10, 25, 12]) {
     },
     getElementById(id) { return fields[id] || null; },
     querySelector(selector) {
-      if (selector === 'select[name="entry.1900317233"]') return student;
       if (selector === 'select[name="entry.1459360062"]') return level;
       return null;
     },
