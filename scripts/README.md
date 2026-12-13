@@ -16,8 +16,9 @@ It also supports `--check` to verify that generated files are up to date.
 ## Tournament registration
 
 Keep the linked Google Form's Tournament Section Group choices in sync with
-the website's submitted values: `Grade K-3 Non-Rated` and
-`Grade 4-6 Non-Rated or USCF/WSCF (U500 Ratings)`. Keep the existing form
+the website's submitted values: `Grade K-3 Non-Rated`,
+`Grade K-6 Non-Rated or USCF/WSCF (U500 Ratings)`, and
+`Open WSCF/USCF (Above 500 Ratings)`. Keep the existing form
 and question IDs so the website's submissions continue to match. Confirm
 the form sends responses to the intended spreadsheet, then
 submit a synthetic registration and verify the form response and spreadsheet
