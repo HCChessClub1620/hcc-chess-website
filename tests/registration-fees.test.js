@@ -222,7 +222,8 @@ test("tournament registration submits directly to Google and offers current sect
   assert.match(page, /Tournament Registration Successfully Submitted !!/);
   assert.doesNotMatch(page, /_blank|kingregistration|entry\.1233763181/i);
   assert.match(page, /<option value="Grade K-3 Non-Rated">Grade K-3 Non-Rated<\/option>/);
-  assert.match(page, /<option value="Grade 4-6 Non-Rated or USCF\/WSCF \(U500 Ratings\)">Grade 4-6 Non-Rated or USCF\/WSCF \(U500 Ratings\)<\/option>/);
+  assert.match(page, /<option value="Grade K-6 Non-Rated or U500 Ratings">Grade K-6 Non-Rated or U500 Ratings<\/option>/);
+  assert.match(page, /<option value="Open \(Above 500 Ratings\)">Open \(Above 500 Ratings\)<\/option>/);
   assert.doesNotMatch(page, /<option value="Open">/);
   assert.equal((tournamentPage.match(/href="\.\.\/tournament-register\/" class="deadline"/g) || []).length, 2);
 });
