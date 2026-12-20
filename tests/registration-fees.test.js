@@ -190,13 +190,44 @@ test("Stepping Stones does not produce a total until student type is chosen", ()
 });
 
 test("regular class pricing includes returning-student Stepping Stones", () => {
-  const { fields, student, level, change, output } = registration([2026, 11, 19, 12]);
+  const { fields, student, level, change, output } = registration([2026, 11, 28, 12]);
   change(student, "Returning Student");
   change(fields.chessLevel, "Beginner");
   change(fields.familyDiscount, "No");
   change(level, "Stepping Stones");
   change(fields.paymentMethod, "Zelle");
   assert.match(output(), /Books: \$12\.99<br>Subtotal: \$137\.99/);
+});
+
+test("class Early Bird cutoff is Dec 27 and regular pricing starts Dec 28 for every level", () => {
+  const earlyFees = {
+    Beginner: "110.00",
+    Intermediate: "125.00",
+    Advanced: "125.00"
+  };
+  const regularFees = {
+    Beginner: "125.00",
+    Intermediate: "140.00",
+    Advanced: "140.00"
+  };
+
+  for (const levelName of Object.keys(earlyFees)) {
+    const early = registration([2026, 11, 27, 23, 59, 59, 999]);
+    early.change(early.student, "New Student");
+    early.change(early.fields.chessLevel, levelName);
+    early.change(early.fields.familyDiscount, "No");
+    early.change(early.level, levelName === "Beginner" ? "Stepping Stones" : "Step 1");
+    early.change(early.fields.paymentMethod, "Zelle");
+    assert.match(early.output(), new RegExp(`${levelName} Program Registration Fee: \\$${earlyFees[levelName]}`));
+
+    const regular = registration([2026, 11, 28, 0, 0, 0, 0]);
+    regular.change(regular.student, "New Student");
+    regular.change(regular.fields.chessLevel, levelName);
+    regular.change(regular.fields.familyDiscount, "No");
+    regular.change(regular.level, levelName === "Beginner" ? "Stepping Stones" : "Step 1");
+    regular.change(regular.fields.paymentMethod, "Zelle");
+    assert.match(regular.output(), new RegExp(`${levelName} Program Registration Fee: \\$${regularFees[levelName]}`));
+  }
 });
 
 test("tournament pricing changes after Dec 17 and Square shows the payable total", () => {

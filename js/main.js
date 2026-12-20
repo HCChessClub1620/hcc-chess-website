@@ -156,11 +156,11 @@ document.addEventListener("DOMContentLoaded", () => {
   // Set to true while testing register.html, then set back to false before going live.
   const USE_CLASS_PROGRAM_TEST_DATE = false;
 
-  // Dec 18, 2026 = Early Bird pricing; Dec 19, 2026 = regular pricing.
-  const CLASS_PROGRAM_TEST_DATE = new Date(2026, 11, 19, 12, 0, 0);
+  // Dec 27, 2026 = Early Bird pricing; Dec 28, 2026 = regular pricing.
+  const CLASS_PROGRAM_TEST_DATE = new Date(2026, 11, 28, 12, 0, 0);
 
-  // Early Bird pricing applies through Dec 18, 2026.
-  const classProgramEarlyBirdCutoff = new Date(2026, 11, 18, 23, 59, 59, 999);
+  // Early Bird pricing applies through Dec 27, 2026.
+  const classProgramEarlyBirdCutoff = new Date(2026, 11, 27, 23, 59, 59, 999);
 
   // Use test date or actual current date
   const currentDate = new Date();
