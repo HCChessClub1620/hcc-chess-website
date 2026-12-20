@@ -258,3 +258,17 @@ test("tournament registration submits directly to Google and offers current sect
   assert.doesNotMatch(page, /<option value="Open">/);
   assert.equal((tournamentPage.match(/href="\.\.\/tournament-register\/" class="deadline"/g) || []).length, 2);
 });
+
+test("internal tournament page retains registration links and is linked from the site", () => {
+  const root = path.join(__dirname, "..");
+  const page = fs.readFileSync(path.join(root, "pages", "HCCtournaments", "index.html"), "utf8");
+  const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const events = fs.readFileSync(path.join(root, "pages", "events", "index.html"), "utf8");
+  const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
+
+  assert.match(page, /<link rel="canonical" href="https:\/\/hamiltonchessclub\.org\/pages\/HCCtournaments\/"/);
+  assert.equal((page.match(/href="\.\.\/tournament-register\/" class="deadline"/g) || []).length, 2);
+  assert.equal((home.match(/href="\/pages\/HCCtournaments\/"/g) || []).length, 2);
+  assert.match(events, /href="\/pages\/HCCtournaments\/"/);
+  assert.match(sitemap, /<loc>https:\/\/hamiltonchessclub\.org\/pages\/HCCtournaments\/<\/loc>/);
+});
